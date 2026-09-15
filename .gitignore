@@ -1,0 +1,23 @@
+# Python environment / bytecode
+venv/
+__pycache__/
+*.pyc
+.idea/
+
+# Honeypot runtime logs and data (not source code)
+cowrie.json
+cowrie.json.*
+cowrie.log
+cowrie.log.*
+cowrie_full_logs.tar.gz
+*.pickle
+*.pkl
+*.db
+
+# Old reports/CSVs generated from an unverified local test log —
+# superseded by the validated stats in README.md
+honeypot_report.md
+summary_of_attacks.csv
+top_passwords.csv
+top_usernames.csv
+logs_extract/
