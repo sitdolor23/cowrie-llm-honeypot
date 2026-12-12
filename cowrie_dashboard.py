@@ -356,7 +356,7 @@ def get_lan_ip():
     """
     Best-effort local LAN IP for the startup message, so the printed URL is
     the one people on the same network can actually use — no hardcoded IP,
-    works whether this runs on the Pi (192.168.1.244) or anywhere else.
+    works whether this runs on the Pi or anywhere else.
     Opens a UDP socket toward a public address purely for routing purposes
     (no packets actually sent) to see which local interface would be used.
     """

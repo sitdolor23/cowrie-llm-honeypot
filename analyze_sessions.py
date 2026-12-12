@@ -11,10 +11,12 @@ from sklearn.cluster import KMeans
 
 FILE_NAME = 'cowrie.json'
 
-PI_HOST = '192.168.1.244'
-PI_USER = 'student11'
-PI_REMOTE_PATH = '/home/student11/cowrie/var/log/cowrie/cowrie.json'
-PI_KEY_PATH = os.path.expanduser(r"~\.ssh\id_rsa")
+# Connection details come from the environment so nothing host-specific lives in the repo.
+#   COWRIE_PI_HOST, COWRIE_PI_USER, COWRIE_PI_LOG, COWRIE_PI_KEY
+PI_HOST = os.environ.get('COWRIE_PI_HOST', 'pi.example.lan')
+PI_USER = os.environ.get('COWRIE_PI_USER', 'cowrie')
+PI_REMOTE_PATH = os.environ.get('COWRIE_PI_LOG', '/home/cowrie/cowrie/var/log/cowrie/cowrie.json')
+PI_KEY_PATH = os.path.expanduser(os.environ.get('COWRIE_PI_KEY', os.path.join('~', '.ssh', 'id_rsa')))
 
 OLLAMA_HOST = 'http://localhost:11434'
 OLLAMA_MODEL = 'llama3.2:1b'
